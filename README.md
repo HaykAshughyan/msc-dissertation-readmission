@@ -1,0 +1,58 @@
+# Predicting 30-Day All-Cause Hospital Readmission from EHR
+
+MSc dissertation project (CCS6910, MSc in Artificial Intelligence and Data Science,
+University of York Europe Campus / City College).
+
+**Task.** Binary classification: given data available at (or up to) the moment of
+discharge from an index admission, predict whether an unplanned all-cause hospital
+readmission occurs within 30 days.
+
+## Process
+
+The project follows **CRISP-DM**. Each phase maps to a stage of this repository:
+
+| CRISP-DM phase        | Where it lives                                   |
+|-----------------------|--------------------------------------------------|
+| Business Understanding| `docs/` (problem framing, carried from portfolio)|
+| Data Understanding    | `notebooks/01_*`, `src/data/`                    |
+| Data Preparation      | `src/features/`, `data/interim`, `data/processed`|
+| Modeling              | `src/models/`, `notebooks/03_*`                  |
+| Evaluation            | `src/evaluation/`, `reports/`                    |
+| Deployment            | Discussed in the dissertation (not implemented)  |
+
+## Datasets
+
+- **UCI Diabetes 130-US hospitals** — fully open, used first to build and validate the
+  whole pipeline end to end. Download: `src/data/download_uci.py`.
+- **MIMIC-IV** — primary dataset; requires PhysioNet credentialing + CITI training + a
+  signed Data Use Agreement. Credentialing is in progress. Raw MIMIC data is **never**
+  committed to this repository (see `.gitignore`).
+
+## Reproducibility
+
+- Environment pinned in `environment.yml` (conda).
+- Global random seed and all paths centralised in `src/config.py`.
+- Raw data is git-ignored; only code and derived reports are versioned.
+
+## Setup
+
+```bash
+conda env create -f environment.yml
+conda activate readmission
+python -m src.data.download_uci      # fetch the open UCI dataset
+```
+
+## Repository layout
+
+```
+data/            raw / interim / processed  (git-ignored)
+notebooks/       exploratory and narrative notebooks, numbered by stage
+src/
+  config.py      paths, random seed, constants
+  data/          data acquisition and loading
+  features/      cleaning, feature engineering, leakage control
+  models/        baseline and advanced model definitions
+  evaluation/    metrics, calibration, SHAP, fairness
+reports/figures/ generated plots and tables
+docs/            project documentation
+```

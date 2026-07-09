@@ -1,0 +1,22 @@
+name: readmission
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - imbalanced-learn
+  - xgboost
+  - lightgbm
+  - shap
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - notebook
+  - pyarrow
+  - ucimlrepo
+  - pip:
+      - kaggle

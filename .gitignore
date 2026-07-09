@@ -1,0 +1,29 @@
+# Data — never commit raw clinical data (licence + privacy)
+data/raw/
+data/interim/
+data/processed/
+*.csv
+*.parquet
+*.zip
+*.gz
+
+# Credentials
+kaggle.json
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+env/
+
+# Notebooks: keep code, strip nothing automatically here (handled manually)
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Reports: keep figures/tables under version control by exception
+reports/**/*.tmp
