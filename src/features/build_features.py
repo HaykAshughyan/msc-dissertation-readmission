@@ -8,7 +8,7 @@ Design decisions (each traceable to docs/01_data_understanding.md):
 - DROP 'weight' (96.9% missing) and 'payer_code' (39.6% missing and
   non-clinical); drop identifier and label columns from the feature list.
 - 'Not measured' IS a signal in clinical data: max_glu_serum / A1Cresult keep
-  their missingness as an explicit 'None' category; race and
+  their missingness as an explicit 'Not_measured' category; race and
   medical_specialty get an explicit 'Unknown' category. No blind imputation.
 - ICD-9 diagnosis codes (diag_1/2/3, ~700 distinct values) are grouped into
   the 9 clinical categories of Strack et al. (2014) so models see clinically
@@ -50,12 +50,15 @@ TRAIN_CSV = PROCESSED_DIR / "train.csv"
 TEST_CSV = PROCESSED_DIR / "test.csv"
 DICTIONARY_CSV = REPORTS_DIR / "feature_dictionary.csv"
 
-# Columns that must never be features: identifiers and anything derived from
-# the label. 'readmitted' is the raw label source; 'target' is the label.
-ID_AND_LABEL_COLS = ["encounter_id", "patient_nbr", "readmitted", "target"]
+# Kept in the saved files but never used as features: patient_nbr for
+# traceability, target as the label. encounter_id and the raw 'readmitted'
+# column (which encodes the target) are dropped from the files entirely so
+# they cannot leak into a model by accident.
+ID_AND_LABEL_COLS = ["patient_nbr", "target"]
 
-# Dropped for missingness / non-clinical content (see module docstring).
-DROP_COLS = ["weight", "payer_code"]
+# Dropped for missingness / non-clinical content (see module docstring),
+# plus the encounter identifier and the raw label source.
+DROP_COLS = ["weight", "payer_code", "encounter_id", "readmitted"]
 
 # Age bracket -> numeric midpoint.
 AGE_MIDPOINTS = {f"[{lo}-{lo + 10})": lo + 5 for lo in range(0, 100, 10)}
@@ -127,8 +130,10 @@ def engineer(df: pd.DataFrame) -> pd.DataFrame:
     out["age"] = out["age"].map(AGE_MIDPOINTS)
 
     # 'Not measured' as an explicit category; 'Unknown' for absent values.
-    out["max_glu_serum"] = out["max_glu_serum"].fillna("None")
-    out["A1Cresult"] = out["A1Cresult"].fillna("None")
+    # NOTE: the label must not be "None" — pandas parses the string "None"
+    # back to NaN when the CSV is re-read, silently undoing the fill.
+    out["max_glu_serum"] = out["max_glu_serum"].fillna("Not_measured")
+    out["A1Cresult"] = out["A1Cresult"].fillna("Not_measured")
     out["race"] = out["race"].fillna("Unknown")
     out["medical_specialty"] = out["medical_specialty"].fillna("Unknown")
 
