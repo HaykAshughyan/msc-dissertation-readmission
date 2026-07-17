@@ -39,8 +39,14 @@ The project follows **CRISP-DM**. Each phase maps to a stage of this repository:
 ```bash
 conda env create -f environment.yml
 conda activate readmission
-python -m src.data.download_uci      # fetch the open UCI dataset
+python -m src.data.download_uci          # fetch the open UCI dataset
+python -m src.eda                        # EDA summary + figures
+python -m src.features.cohort            # cohort definition (one row/patient)
+python -m src.features.build_features    # frozen features + train/test split
 ```
+
+Project progress and the remaining roadmap are tracked in
+[`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 ## Repository layout
 

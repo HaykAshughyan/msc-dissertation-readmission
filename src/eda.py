@@ -17,17 +17,12 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-from src.config import FIGURES_DIR, RAW_DIR
+from src.config import EXPIRED_HOSPICE_DISPOSITIONS, FIGURES_DIR, RAW_DIR
 
 sns.set_theme(style="whitegrid")
 
 RAW_CSV = RAW_DIR / "uci_diabetes" / "diabetic_data.csv"
 MAPPING_CSV = RAW_DIR / "uci_diabetes" / "IDS_mapping.csv"
-
-# Discharge disposition codes that must be EXCLUDED from a readmission cohort:
-# a patient who died or was sent to hospice cannot be "readmitted", so leaving
-# them in would bias the label. (Codes per the dataset's IDS_mapping.)
-EXPIRED_HOSPICE_DISPOSITIONS = {11, 13, 14, 19, 20, 21}
 
 
 def _section(title: str) -> None:
