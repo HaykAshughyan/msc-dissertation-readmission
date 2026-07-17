@@ -45,8 +45,9 @@ python -m src.features.cohort            # cohort definition (one row/patient)
 python -m src.features.build_features    # frozen features + train/test split
 ```
 
-Project progress and the remaining roadmap are tracked in
-[`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+Project progress, phase-by-phase documentation, and the remaining roadmap are
+kept in a single editable document: `docs/Project_Documentation.docx`.
+A new section is appended there as each phase completes.
 
 ## Repository layout
 
