@@ -43,6 +43,9 @@ python -m src.data.download_uci          # fetch the open UCI dataset
 python -m src.eda                        # EDA summary + figures
 python -m src.features.cohort            # cohort definition (one row/patient)
 python -m src.features.build_features    # frozen features + train/test split
+python -m src.models.baseline            # chance / LACE-like / logistic regression (5-fold CV)
+python -m src.models.xgboost_model       # RF, LightGBM, XGBoost + RandomizedSearchCV tuning
+python -m src.models.plot_results        # model comparison figure vs published benchmarks
 ```
 
 Project progress, phase-by-phase documentation, and the remaining roadmap are
