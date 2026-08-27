@@ -22,11 +22,13 @@ The project follows **CRISP-DM**. Each phase maps to a stage of this repository:
 
 ## Datasets
 
-- **UCI Diabetes 130-US hospitals** — fully open, used first to build and validate the
-  whole pipeline end to end. Download: `src/data/download_uci.py`.
-- **MIMIC-IV** — primary dataset; requires PhysioNet credentialing + CITI training + a
-  signed Data Use Agreement. Credentialing is in progress. Raw MIMIC data is **never**
-  committed to this repository (see `.gitignore`).
+- **UCI Diabetes 130-US hospitals** — the project's dataset: fully open (no
+  credentialing), and the exact dataset of the closest benchmark paper
+  (Emi-Johnson & Nkrumah, 2025). Download: `src/data/download_uci.py`.
+- **MIMIC-IV** — the portfolio's original first choice; requires PhysioNet
+  credentialing + CITI training + a signed DUA. The documented UCI contingency was
+  activated instead (July 2026). Raw clinical data is **never** committed to this
+  repository (see `.gitignore`).
 
 ## Reproducibility
 

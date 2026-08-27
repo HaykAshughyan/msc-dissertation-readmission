@@ -12,7 +12,11 @@ then evaluates them a single time on the 13,996 frozen test patients:
   - Threshold analysis at fixed alert rates (top 5/10/15/20/30% of risk),
     since a probability cut-off is not meaningful for probabilities shifted
     by class weighting; the alert-rate framing is also how a hospital would
-    deploy a screen ("review the top decile of discharges").
+    deploy a screen ("review the top decile of discharges"). The cut-off
+    for each alert rate is derived from the TRAINING-set risk distribution
+    and then applied unchanged to the test set — a deployed threshold must
+    be fixed before new patients are seen, so deriving it from test-set
+    quantiles would flatter the operating characteristics.
 
 Outputs:
     reports/test_results.csv, reports/threshold_analysis.csv
@@ -109,17 +113,22 @@ def metric_table(y, preds: dict[str, np.ndarray]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def threshold_table(y, p: np.ndarray) -> pd.DataFrame:
-    """Operating points at fixed alert rates for the primary model."""
+def threshold_table(y, p: np.ndarray, p_train: np.ndarray) -> pd.DataFrame:
+    """Operating points at fixed alert rates for the primary model.
+
+    Cut-offs come from the TRAINING risk distribution (p_train); the test
+    set only reports what happens when those pre-fixed cut-offs are applied.
+    """
     y = np.asarray(y)
     rows = []
     for rate in ALERT_RATES:
-        cut = np.quantile(p, 1 - rate)
+        cut = np.quantile(p_train, 1 - rate)
         flag = p >= cut
         tp = (flag & (y == 1)).sum()
         rows.append({
-            "alert_rate": rate,
-            "threshold": round(cut, 3),
+            "alert_rate_design": rate,
+            "threshold_from_train": round(cut, 3),
+            "test_flag_rate": round(flag.mean(), 3),
             "flagged_per_1000": round(flag.mean() * 1000),
             "sensitivity": round(tp / (y == 1).sum(), 3),
             "specificity": round(
@@ -127,7 +136,7 @@ def threshold_table(y, p: np.ndarray) -> pd.DataFrame:
             "ppv": round(tp / flag.sum(), 3),
         })
     table = pd.DataFrame(rows)
-    print("\nThreshold analysis (XGBoost, fixed alert rates):")
+    print("\nThreshold analysis (XGBoost, train-derived cut-offs):")
     print(table.to_string(index=False))
     return table
 
@@ -201,7 +210,9 @@ def main() -> None:
     results.to_csv(TEST_RESULTS_CSV, index=False)
     print(f"\nMetrics -> {TEST_RESULTS_CSV}")
 
-    threshold_table(y_test, preds["XGBoost (tuned)"]).to_csv(
+    X_train, _ = load_train()
+    p_train = models["XGBoost (tuned)"].predict_proba(X_train)[:, 1]
+    threshold_table(y_test, preds["XGBoost (tuned)"], p_train).to_csv(
         THRESHOLD_CSV, index=False)
     print(f"Threshold table -> {THRESHOLD_CSV}")
 
@@ -210,6 +221,8 @@ def main() -> None:
 
     out = pd.read_csv(PREDICTIONS_CSV.parent / "test.csv",
                       usecols=["patient_nbr", "target"])
+    assert (out["target"].to_numpy() == y_test.to_numpy()).all(), \
+        "Prediction rows out of alignment with test.csv"
     out["p_logreg"] = preds["Logistic regression"]
     out["p_xgboost"] = preds["XGBoost (tuned)"]
     out.to_csv(PREDICTIONS_CSV, index=False)
