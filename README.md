@@ -46,6 +46,9 @@ python -m src.features.build_features    # frozen features + train/test split
 python -m src.models.baseline            # chance / LACE-like / logistic regression (5-fold CV)
 python -m src.models.xgboost_model       # RF, LightGBM, XGBoost + RandomizedSearchCV tuning
 python -m src.models.plot_results        # model comparison figure vs published benchmarks
+python -m src.evaluation.evaluate        # FINAL frozen-test-set evaluation (run once)
+python -m src.evaluation.shap_analysis   # SHAP interpretability of the final model
+python -m src.evaluation.fairness        # fairness / subgroup analysis
 ```
 
 Project progress, phase-by-phase documentation, and the remaining roadmap are

@@ -1,0 +1,7 @@
+model,metric,value,ci95_low,ci95_high
+Logistic regression,AUROC,0.6384,0.6219,0.654
+Logistic regression,AUPRC,0.1578,0.1436,0.1751
+Logistic regression,Brier,0.2313,0.2291,0.2333
+XGBoost (tuned),AUROC,0.6426,0.6262,0.659
+XGBoost (tuned),AUPRC,0.1677,0.1525,0.1863
+XGBoost (tuned),Brier,0.2244,0.2225,0.2262
