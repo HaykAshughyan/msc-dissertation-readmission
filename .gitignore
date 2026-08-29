@@ -33,3 +33,7 @@ reports/**/*.tmp
 *.egg-info/
 build/
 dist/
+
+# Word lock files (created while a .docx is open)
+~$*
+**/~$*
