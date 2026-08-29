@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readmission-prediction"
+version = "0.1.0"
+description = "Predicting 30-day all-cause hospital readmission from EHR data (MSc dissertation, CCS6910)"
+requires-python = ">=3.11"
+
+# Installing the project in editable mode (`pip install -e .`) puts the `src`
+# package on the import path permanently, so scripts can be launched from an
+# editor's Run button, from a notebook, or from any working directory — not
+# only via `python -m ...` at the repository root.
+[tool.setuptools]
+packages = [
+    "src",
+    "src.data",
+    "src.features",
+    "src.models",
+    "src.evaluation",
+]

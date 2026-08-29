@@ -41,6 +41,7 @@ The project follows **CRISP-DM**. Each phase maps to a stage of this repository:
 ```bash
 conda env create -f environment.yml
 conda activate readmission
+python -m pip install -e .               # put `src` on the import path (once)
 python -m src.data.download_uci          # fetch the open UCI dataset
 python -m src.eda                        # EDA summary + figures
 python -m src.features.cohort            # cohort definition (one row/patient)
@@ -52,6 +53,28 @@ python -m src.evaluation.evaluate        # FINAL frozen-test-set evaluation (run
 python -m src.evaluation.shap_analysis   # SHAP interpretability of the final model
 python -m src.evaluation.fairness        # fairness / subgroup analysis
 ```
+
+Every script prints its results to stdout and writes tables to `reports/` and
+figures to `reports/figures/`. Paths are resolved from `src/config.py`, so scripts
+produce identical output regardless of the directory they are launched from.
+
+## Running from an editor
+
+After the one-time `pip install -e .` above, any script can be launched with the
+editor's Run button — no working-directory or `PYTHONPATH` juggling.
+
+- **PyCharm** — set the project interpreter to the `readmission` conda environment
+  (Settings → Project → Python Interpreter → Add → Conda Environment → existing
+  `/opt/anaconda3/envs/readmission`). Open any file under `src/` and press Run.
+- **VS Code / Cursor** — open this folder as the workspace and select the
+  `readmission` interpreter (Cmd+Shift+P → "Python: Select Interpreter"). The
+  interpreter path is pre-set in `.vscode/settings.json`.
+
+**Caution — `pip` in this conda environment is not the environment's pip.** On this
+machine `pip` resolves to a system Python 3.13, so a plain `pip install X` inside
+the activated environment silently installs into the wrong Python. Always use
+`python -m pip install X`, which is guaranteed to target the interpreter you are
+running.
 
 Project progress, phase-by-phase documentation, and the remaining roadmap are
 kept in a single editable document: `docs/Project_Documentation.docx`.
