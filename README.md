@@ -58,6 +58,14 @@ Every script prints its results to stdout and writes tables to `reports/` and
 figures to `reports/figures/`. Paths are resolved from `src/config.py`, so scripts
 produce identical output regardless of the directory they are launched from.
 
+## Running everything at once
+
+`notebooks/00_run_full_pipeline.ipynb` runs the whole project end to end with every
+figure and table displayed inline, in numbered sections matching
+`docs/Project_Documentation.docx`. Select the **Python (readmission)** kernel and choose
+*Run All Cells* (~10–12 minutes). The notebook calls the modules in `src/` rather than
+duplicating their code, so there is only ever one version of the pipeline.
+
 ## Running from an editor
 
 After the one-time `pip install -e .` above, any script can be launched with the
@@ -69,6 +77,10 @@ editor's Run button — no working-directory or `PYTHONPATH` juggling.
 - **VS Code / Cursor** — open this folder as the workspace and select the
   `readmission` interpreter (Cmd+Shift+P → "Python: Select Interpreter"). The
   interpreter path is pre-set in `.vscode/settings.json`.
+
+For notebooks, pick the **Python (readmission)** kernel — registered with
+`python -m ipykernel install --user --name readmission`. The default `python3` kernel
+points at a system Python that lacks this project's packages.
 
 **Caution — `pip` in this conda environment is not the environment's pip.** On this
 machine `pip` resolves to a system Python 3.13, so a plain `pip install X` inside
