@@ -28,3 +28,8 @@ env/
 # Reports: keep figures/tables under version control by exception
 reports/**/*.tmp
 !reports/*.csv
+
+# Packaging build artifacts
+*.egg-info/
+build/
+dist/
